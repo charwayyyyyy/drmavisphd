@@ -10,6 +10,7 @@ const menu = document.querySelector('.menu-toggle');
 function closeMenu(returnFocus = false) {
   menu.setAttribute('aria-expanded', 'false');
   navigation.classList.remove('open');
+  header.classList.remove('menu-open');
   menu.querySelector('span').textContent = 'Menu';
   if (returnFocus) menu.focus();
 }
@@ -17,9 +18,13 @@ menu.addEventListener('click', () => {
   const open = menu.getAttribute('aria-expanded') !== 'true';
   menu.setAttribute('aria-expanded', String(open));
   navigation.classList.toggle('open', open);
+  header.classList.toggle('menu-open', open);
   menu.querySelector('span').textContent = open ? 'Close' : 'Menu';
 });
 navigation.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeMenu()));
+document.addEventListener('click', event => {
+  if (menu.getAttribute('aria-expanded') === 'true' && !header.contains(event.target)) closeMenu();
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') closeMenu(true);
 });
@@ -156,6 +161,18 @@ lightbox.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') { event.preventDefault(); stepPhoto(-1); }
   if (event.key === 'ArrowRight') { event.preventDefault(); stepPhoto(1); }
 });
+let touchStartX = 0, touchStartY = 0;
+lightbox.addEventListener('touchstart', event => {
+  if (event.changedTouches.length !== 1) return;
+  touchStartX = event.changedTouches[0].clientX;
+  touchStartY = event.changedTouches[0].clientY;
+}, { passive: true });
+lightbox.addEventListener('touchend', event => {
+  if (event.changedTouches.length !== 1) return;
+  const dx = event.changedTouches[0].clientX - touchStartX;
+  const dy = event.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) stepPhoto(dx < 0 ? 1 : -1);
+}, { passive: true });
 document.querySelectorAll('[data-photo]').forEach(button => button.addEventListener('click', () => openPhoto(button.dataset.photo)));
 if (gallery) renderGallery();
 applyMotion();
