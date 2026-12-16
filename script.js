@@ -102,17 +102,17 @@ const countObserver = new IntersectionObserver(entries => entries.forEach(entry 
 }), { threshold: .8 });
 document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
 const photos = [
-  {file:'portrait-01.jpg',title:'The woman behind the doctorate',category:'life',label:'Portrait',alt:'Portrait of Dr. Mavis Boamah in a dark blazer',position:'50% 28%'},
-  {file:'portrait-05.jpg',title:'A moment of achievement',category:'scholarship',label:'Academic life',alt:'Dr. Mavis Boamah holding a certificate at an academic event',position:'50% 28%'},
-  {file:'panel.jpg',title:'A place in the conversation',category:'scholarship',label:'Conversation',alt:'Dr. Mavis Boamah seated with participants at a panel discussion',position:'78% 50%'},
-  {file:'portrait-02.jpg',title:'The work behind the milestones',category:'scholarship',label:'Research',alt:'Dr. Mavis Boamah at her research desk'},
-  {file:'portrait-03.jpg',title:'Life beyond the title',category:'life',label:'Motherhood',alt:'Dr. Mavis Boamah with her child at her desk'},
-  {file:'portrait-06.jpg',title:'Celebrating together',category:'scholarship',label:'Academic life',alt:'Dr. Mavis Boamah with fellow attendees at an academic event'},
-  {file:'adelaide.jpg',title:'From Ghana to Australia',category:'scholarship',label:'The journey',alt:'Dr. Mavis Boamah beside The University of Adelaide sign',position:'50% 70%'},
-  {file:'portrait-07.jpg',title:'Connection and conversation',category:'scholarship',label:'Community',alt:'Dr. Mavis Boamah speaking with fellow event attendees',position:'62% 50%'},
-  {file:'portrait-09.jpg',title:'Grace, grit and greatness',category:'scholarship',label:'Academic life',alt:'Dr. Mavis Boamah at an academic event',position:'50% 25%'},
-  {file:'portrait-08.jpg',title:'The moments that matter',category:'life',label:'Family',alt:'A personal family photograph of Dr. Mavis Boamah with her baby'},
-  {file:'portrait-04.jpg',title:'Navigating the Housing-Education Nexus',category:'scholarship',label:'Scholarship',alt:'Thesis cover by Mavis Boamah',position:'50% 45%'}
+  {file:'portrait-01.jpg',width:896,height:1152,title:'The woman behind the doctorate',category:'life',label:'Portrait',alt:'Portrait of Dr. Mavis Boamah in a dark blazer',position:'50% 24%'},
+  {file:'portrait-05.jpg',width:1304,height:1600,title:'A moment of achievement',category:'scholarship',label:'Academic life',alt:'Dr. Mavis Boamah holding a certificate at an academic event',position:'50% 18%'},
+  {file:'panel.jpg',width:1600,height:1066,title:'A place in the conversation',category:'scholarship',label:'Conversation',alt:'Dr. Mavis Boamah seated with participants at a panel discussion',position:'80% 28%'},
+  {file:'portrait-02.jpg',width:1600,height:1200,title:'The work behind the milestones',category:'scholarship',label:'Research',alt:'Dr. Mavis Boamah at her research desk',position:'35% 30%'},
+  {file:'portrait-03.jpg',width:1600,height:1200,title:'Life beyond the title',category:'life',label:'Motherhood',alt:'Dr. Mavis Boamah with her child at her desk',position:'45% 28%'},
+  {file:'portrait-06.jpg',width:1600,height:1200,title:'Celebrating together',category:'scholarship',label:'Academic life',alt:'Dr. Mavis Boamah with fellow attendees at an academic event',position:'52% 24%'},
+  {file:'adelaide.jpg',width:1200,height:1600,title:'From Ghana to Australia',category:'scholarship',label:'The journey',alt:'Dr. Mavis Boamah beside The University of Adelaide sign',position:'50% 62%'},
+  {file:'portrait-07.jpg',width:1600,height:1066,title:'Connection and conversation',category:'scholarship',label:'Community',alt:'Dr. Mavis Boamah speaking with fellow event attendees',position:'56% 26%'},
+  {file:'portrait-09.jpg',width:1214,height:1600,title:'Grace, grit and greatness',category:'scholarship',label:'Academic life',alt:'Dr. Mavis Boamah at an academic event',position:'50% 18%'},
+  {file:'portrait-08.jpg',width:1600,height:1142,title:'The moments that matter',category:'life',label:'Family',alt:'A personal family photograph of Dr. Mavis Boamah with her baby',position:'50% 34%'},
+  {file:'portrait-04.jpg',width:1129,height:1393,title:'Navigating the Housing-Education Nexus',category:'scholarship',label:'Scholarship',alt:'Thesis cover by Mavis Boamah',position:'50% 45%'}
 ];
 const gallery = document.querySelector('#gallery');
 let visiblePhotos = [...photos];
@@ -123,7 +123,7 @@ function renderGallery(filter = 'all') {
     button.setAttribute('aria-label', 'View photograph: ' + photo.title);
     button.style.animationDelay = `${Math.min(i, 5) * 45}ms`;
     const imageWrap = document.createElement('span'); imageWrap.className = 'gallery-image';
-    const img = document.createElement('img'); img.src = 'assets/' + photo.file; img.alt = photo.alt; img.loading = 'lazy'; img.width = 500; img.height = 450; img.style.objectPosition = photo.position || '50% 50%';
+    const img = document.createElement('img'); img.src = 'assets/' + photo.file; img.alt = photo.alt; img.loading = 'lazy'; img.width = photo.width; img.height = photo.height; img.style.objectPosition = photo.position || '50% 50%';
     const expand = document.createElement('span'); expand.className = 'gallery-expand'; expand.textContent = '+'; expand.setAttribute('aria-hidden','true');
     imageWrap.append(img, expand);
     const caption = document.createElement('span'); caption.className = 'gallery-caption';
@@ -143,7 +143,7 @@ const lightbox = document.querySelector('.lightbox');
 let activePhotos = photos, activeIndex = 0, opener = null;
 function updatePhoto() {
   const photo = activePhotos[activeIndex];
-  const image = document.querySelector('.lightbox-image'); image.src = 'assets/' + photo.file; image.alt = photo.alt;
+  const image = document.querySelector('.lightbox-image'); image.src = 'assets/' + photo.file; image.alt = photo.alt; image.width = photo.width; image.height = photo.height;
   document.querySelector('.lightbox-caption').textContent = photo.title;
   document.querySelector('.lightbox-count').textContent = `${activeIndex + 1} / ${activePhotos.length}`;
 }
