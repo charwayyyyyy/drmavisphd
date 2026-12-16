@@ -2872,7 +2872,15 @@ body {
   }
 
   .hero-portrait {
-    inset: 80px 0 180px 18%
+    inset: 80px 0 0 0
+  }
+
+  .hero-portrait>img {
+    object-position: 50% 14%
+  }
+
+  .portrait-shade {
+    background: linear-gradient(90deg, #0c1728b8 0%, #0c172845 45%, transparent 80%), linear-gradient(0deg, var(--navy) 0%, #0c1728e6 22%, #0c172894 48%, transparent 76%), linear-gradient(180deg, #0c172840 0%, transparent 22%)
   }
 
   .hero-content {
