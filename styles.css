@@ -1465,10 +1465,6 @@ footer {
     gap: 6%
   }
 
-  .story-photo figcaption span:last-child {
-    display: none
-  }
-
   .text-columns {
     grid-template-columns: 1fr;
     gap: 18px
@@ -3152,13 +3148,16 @@ body {
 }
 
 .story-photo img {
-  aspect-ratio: 4/5;
-  object-position: 50% 18%
+  aspect-ratio: 3/4;
+  object-position: 50% 24%
 }
 
 .story-photo figcaption {
   background: var(--navy);
-  border-top: 1px solid rgba(189, 167, 119, .25)
+  border-top: 1px solid rgba(189, 167, 119, .25);
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.55
 }
 
 .text-columns,
@@ -3417,8 +3416,8 @@ body {
 }
 
 .honours-photo img {
-  aspect-ratio: 4/5;
-  object-position: 50% 18%
+  aspect-ratio: 3/4;
+  object-position: 50% 15%
 }
 
 .honours-photo figcaption {
@@ -3718,6 +3717,12 @@ body {
 
   .honours-conclusion>p:last-child {
     font-size: 28px
+  }
+
+  .honours-photo img {
+    max-height: none;
+    aspect-ratio: 3/4;
+    object-position: 50% 15%
   }
 
   .life-subtitle {
