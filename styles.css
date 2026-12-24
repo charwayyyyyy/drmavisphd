@@ -269,7 +269,7 @@ button:disabled {
 .hero-portrait>img {
   height: 100%;
   object-fit: cover;
-  object-position: 50% 24%;
+  object-position: 50% 16%;
   animation: portrait-enter 1.6s var(--ease) both
 }
 
@@ -3369,6 +3369,54 @@ body {
   border-right: 0
 }
 
+.conferral-stage {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 8%;
+  align-items: center;
+  margin-top: 90px;
+  padding-top: 70px;
+  border-top: 1px solid rgba(189, 167, 119, .24)
+}
+
+.conferral-copy {
+  min-width: 0
+}
+
+.conferral-copy h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(40px, 4.4vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -.02em;
+  margin: 20px 0
+}
+
+.conferral-copy>p:last-child {
+  color: #b7c1cf;
+  max-width: 44ch;
+  line-height: 1.75
+}
+
+.conferral-video {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 640 / 368;
+  background: #070e18;
+  outline: 1px solid rgba(189, 167, 119, .24);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, .4);
+  overflow: hidden
+}
+
+.conferral-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  touch-action: manipulation
+}
+
 .stat-purpose strong {
   font-family: var(--font-display);
   font-weight: 500;
@@ -3696,6 +3744,17 @@ body {
   .milestone h3 {
     font-size: clamp(28px, 7.8vw, 38px);
     line-height: 1.1
+  }
+
+  .conferral-stage {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 56px;
+    padding-top: 48px
+  }
+
+  .conferral-copy h2 {
+    font-size: clamp(38px, 10.6vw, 56px)
   }
 
   .dimensions h3 {

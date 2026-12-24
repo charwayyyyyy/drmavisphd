@@ -124,7 +124,8 @@ const photos = [
   {file:'graduation-09.jpg',width:1200,height:1600,title:'Toasting the doctorate',category:'life',label:'Celebration',alt:'Dr. Mavis Boamah celebrating with a graduation cap cake',position:'50% 42%'},
   {file:'graduation-10.jpg',width:1271,height:1600,title:'Pride, warmth and gratitude',category:'scholarship',label:'Graduation',alt:'Dr. Mavis Boamah holding her PhD certificate and flowers with a colleague in regalia',position:'50% 22%'},
   {file:'graduation-11.jpg',width:1600,height:1200,title:'Blooms and doctoral regalia',category:'scholarship',label:'Graduation',alt:'Dr. Mavis Boamah smiling with bouquets between two colleagues in doctoral robes',position:'50% 24%'},
-  {file:'graduation-12.jpg',width:1178,height:883,title:'Walking into a new chapter',category:'life',label:'Celebration',alt:'Dr. Mavis Boamah, her young son holding a university folder, and academic mentors in regalia',position:'50% 24%'}
+  {file:'graduation-12.jpg',width:1178,height:883,title:'Dr. Mavis Boamah with her supervisors and the Vice-Chancellor.',category:'life',label:'Celebration',alt:'Dr. Mavis Boamah with her supervisors, her young son, and the Vice-Chancellor in doctoral regalia',position:'50% 24%'},
+  {file:'graduation-13.jpg',width:676,height:849,title:'She carried him through her PhD journey, and she carried him across the finish line.',category:'life',label:'Motherhood',alt:'Dr. Mavis Boamah in doctoral regalia carrying her young son after her PhD conferral',position:'50% 22%'}
 ];
 const gallery = document.querySelector('#gallery');
 let visiblePhotos = [...photos];
