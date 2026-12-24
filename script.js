@@ -112,7 +112,19 @@ const photos = [
   {file:'portrait-07.jpg',width:1600,height:1066,title:'Connection and conversation',category:'scholarship',label:'Community',alt:'Dr. Mavis Boamah speaking with fellow event attendees',position:'56% 26%'},
   {file:'portrait-09.jpg',width:1214,height:1600,title:'Grace, grit and greatness',category:'scholarship',label:'Academic life',alt:'Dr. Mavis Boamah at an academic event',position:'50% 18%'},
   {file:'portrait-08.jpg',width:1600,height:1142,title:'The moments that matter',category:'life',label:'Family',alt:'A personal family photograph of Dr. Mavis Boamah with her baby',position:'50% 34%'},
-  {file:'portrait-04.jpg',width:1129,height:1393,title:'Navigating the Housing-Education Nexus',category:'scholarship',label:'Scholarship',alt:'Thesis cover by Mavis Boamah',position:'50% 45%'}
+  {file:'portrait-04.jpg',width:1129,height:1393,title:'Navigating the Housing-Education Nexus',category:'scholarship',label:'Scholarship',alt:'Thesis cover by Mavis Boamah',position:'50% 45%'},
+  {file:'graduation-01.jpg',width:1600,height:1200,title:'Shared triumph on graduation day',category:'life',label:'Celebration',alt:'Dr. Mavis Boamah in doctoral regalia holding her PhD certificate with her son and academic mentors',position:'50% 24%'},
+  {file:'graduation-02.jpg',width:1200,height:1600,title:'Sharing the milestone with family',category:'life',label:'Motherhood',alt:'Dr. Mavis Boamah smiling with her certificate as her young son greets a colleague',position:'50% 38%'},
+  {file:'graduation-03.jpg',width:1200,height:1600,title:'Doctoral robes at Swinburne',category:'scholarship',label:'Graduation',alt:'Dr. Mavis Boamah holding her PhD certificate and bouquet alongside a colleague in regalia',position:'50% 48%'},
+  {file:'graduation-04.jpg',width:1600,height:1200,title:'Surrounded by mentors and joy',category:'life',label:'Family',alt:'Dr. Mavis Boamah and her son smiling alongside academic mentors in regalia',position:'50% 24%'},
+  {file:'graduation-05.jpg',width:1200,height:1600,title:'Doctor of Philosophy',category:'scholarship',label:'Graduation',alt:'Close-up portrait of Dr. Mavis Boamah smiling in her doctoral bonnet and regalia',position:'50% 18%'},
+  {file:'graduation-06.jpg',width:1200,height:1600,title:'Honoured on commencement day',category:'scholarship',label:'Graduation',alt:'Dr. Mavis Boamah holding bouquets beside university leaders in academic dress',position:'50% 22%'},
+  {file:'graduation-07.jpg',width:1600,height:1200,title:'A circle of scholarship',category:'scholarship',label:'Graduation',alt:'Dr. Mavis Boamah with colleagues and university leaders on graduation day',position:'50% 22%'},
+  {file:'graduation-08.jpg',width:1200,height:1600,title:'Laughter after the conferral',category:'scholarship',label:'Graduation',alt:'Dr. Mavis Boamah laughing with graduation bouquets beside a university official',position:'50% 22%'},
+  {file:'graduation-09.jpg',width:1200,height:1600,title:'Toasting the doctorate',category:'life',label:'Celebration',alt:'Dr. Mavis Boamah celebrating with a graduation cap cake',position:'50% 42%'},
+  {file:'graduation-10.jpg',width:1271,height:1600,title:'Pride, warmth and gratitude',category:'scholarship',label:'Graduation',alt:'Dr. Mavis Boamah holding her PhD certificate and flowers with a colleague in regalia',position:'50% 22%'},
+  {file:'graduation-11.jpg',width:1600,height:1200,title:'Blooms and doctoral regalia',category:'scholarship',label:'Graduation',alt:'Dr. Mavis Boamah smiling with bouquets between two colleagues in doctoral robes',position:'50% 24%'},
+  {file:'graduation-12.jpg',width:1178,height:883,title:'Walking into a new chapter',category:'life',label:'Celebration',alt:'Dr. Mavis Boamah, her young son holding a university folder, and academic mentors in regalia',position:'50% 24%'}
 ];
 const gallery = document.querySelector('#gallery');
 let visiblePhotos = [...photos];
